@@ -204,7 +204,8 @@ def _buffer_input(net, account, post):
     meta = {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True},
             "tiktok": {"isAiGenerated": True},
             "facebook": {"type": "reel"},
-            "youtube": {"title": post["title"][:100], "categoryId": CATEGORY, "type": "short"}}[net]
+            "youtube": {"title": post["title"][:100], "categoryId": CATEGORY, "type": "short", "privacy": "public",
+                        "madeForKids": False, "isAiGenerated": True}}[net]
     return {"channelId": account["id"], "text": post["text"], "assets": [{"video": video}], "needsApproval": False,
             "mode": "shareNow", "schedulingType": "automatic", "metadata": {net: meta}}
 
@@ -333,12 +334,15 @@ def check():
         need = {"CreatePostInput": ["channelId", "text", "assets", "needsApproval", "mode", "schedulingType", "metadata"],
                 "InstagramPostMetadataInput": ["type", "shouldShareToFeed", "isAiGenerated"],
                 "TikTokPostMetadataInput": ["isAiGenerated"], "FacebookPostMetadataInput": ["type"],
-                "YoutubePostMetadataInput": ["title", "categoryId", "type"]}
+                "YoutubePostMetadataInput": ["title", "categoryId", "type", "privacy", "madeForKids", "isAiGenerated"]}
         for name, fields in need.items():
             try:
-                t = _buffer('query { __type(name: "%s") { inputFields { name } } }' % name).get("__type")
+                t = _buffer('query { __type(name: "%s") { inputFields { name type { name kind ofType { name kind enumValues { name } } enumValues { name } } } } }' % name).get("__type")
                 have = [f["name"] for f in (t or {}).get("inputFields") or []]
                 print(f"[buffer] {name}: {have}")
+                for f in (t or {}).get("inputFields") or []:  # valors admesos (privacy, type...)
+                    kind = f["type"].get("ofType") or f["type"]
+                    print(f"[buffer]   {f['name']}: {f['type']['kind']} {kind['name']} {[v['name'] for v in kind.get('enumValues') or []]}")
                 missing = [f for f in fields if f not in have]
                 if have and missing:
                     lines.append(f"⚠️ Buffer ha canviat {name}: falta {', '.join(missing)}")
