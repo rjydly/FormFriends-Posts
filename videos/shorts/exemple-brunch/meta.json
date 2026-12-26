@@ -1,0 +1,26 @@
+{
+ "title": "You Had Brunch Plans. She Fell Back Asleep.",
+ "topic": "She fell back asleep before brunch",
+ "duration": 29.5,
+ "caption": "She said five minutes. That was seven hours ago. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#girlfriend",
+  "#sleepy"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "Claude",
+  "veu": "gemini-3.8-flash-tts"
+ },
+ "portada": "SHE FELL BACK ASLEEP",
+ "outro": 27.19,
+ "poll": {
+  "question": "Who always falls back asleep?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 3
+ }
+}

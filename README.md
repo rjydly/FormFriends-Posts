@@ -4,6 +4,8 @@ This folder contains the complete, ready-to-use codebase for generating social m
 
 Instead of requiring Google Cloud credentials or interactive logins, this version uses a local database (`posts.csv`) directly in your GitHub repository. The workflow will automatically update this file to mark each processed post as `Done` and commit the change back to the repository.
 
+> **Vídeos:** els fa el sistema de la carpeta [`videos/`](videos/README.md) (*Vídeo diari*). `generate_and_send_video.py` i `video_posts.csv` són els antics i ja no s'executen.
+
 ---
 
 ## 📁 File Structure

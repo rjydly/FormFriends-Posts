@@ -1,0 +1,199 @@
+{
+ "duration": 24.6,
+ "voice_gain": 1.0,
+ "sfx_gain": 0.9,
+ "events": [
+  {
+   "kind": "whoosh_heavy",
+   "start": 0.02,
+   "duration": 0.52,
+   "gain": 0.46
+  },
+  {
+   "kind": "boom",
+   "start": 0.45,
+   "duration": 0.7,
+   "gain": 0.7
+  },
+  {
+   "kind": "pop",
+   "start": 1.54,
+   "duration": 0.3,
+   "gain": 0.34
+  },
+  {
+   "kind": "transition",
+   "start": 1.96,
+   "duration": 0.48,
+   "gain": 0.36
+  },
+  {
+   "kind": "wind",
+   "start": 2.18,
+   "duration": 3.16,
+   "gain": 0.16
+  },
+  {
+   "kind": "pop",
+   "start": 3.28,
+   "duration": 0.3,
+   "gain": 0.36
+  },
+  {
+   "kind": "whoosh",
+   "start": 3.82,
+   "duration": 0.44,
+   "gain": 0.4
+  },
+  {
+   "kind": "impact",
+   "start": 4.87,
+   "duration": 0.55,
+   "gain": 0.54
+  },
+  {
+   "kind": "camera",
+   "start": 5.35,
+   "duration": 0.3,
+   "gain": 0.45
+  },
+  {
+   "kind": "camera",
+   "start": 5.78,
+   "duration": 0.3,
+   "gain": 0.48
+  },
+  {
+   "kind": "camera",
+   "start": 6.21,
+   "duration": 0.4,
+   "gain": 0.56
+  },
+  {
+   "kind": "pop",
+   "start": 7.35,
+   "duration": 0.3,
+   "gain": 0.34
+  },
+  {
+   "kind": "scissors",
+   "start": 8.77,
+   "duration": 0.45,
+   "gain": 0.5
+  },
+  {
+   "kind": "whoosh",
+   "start": 9.25,
+   "duration": 0.46,
+   "gain": 0.36
+  },
+  {
+   "kind": "bell",
+   "start": 10.17,
+   "duration": 0.7,
+   "gain": 0.46
+  },
+  {
+   "kind": "cards",
+   "start": 10.76,
+   "duration": 0.45,
+   "gain": 0.45
+  },
+  {
+   "kind": "error",
+   "start": 11.47,
+   "duration": 0.5,
+   "gain": 0.52
+  },
+  {
+   "kind": "riser",
+   "start": 12.66,
+   "duration": 0.65,
+   "gain": 0.4
+  },
+  {
+   "kind": "boom",
+   "start": 13.31,
+   "duration": 0.55,
+   "gain": 0.6
+  },
+  {
+   "kind": "wind",
+   "start": 14.56,
+   "duration": 2.39,
+   "gain": 0.15
+  },
+  {
+   "kind": "pop",
+   "start": 14.93,
+   "duration": 0.3,
+   "gain": 0.35
+  },
+  {
+   "kind": "whip",
+   "start": 15.71,
+   "duration": 0.35,
+   "gain": 0.46
+  },
+  {
+   "kind": "transition",
+   "start": 16.7,
+   "duration": 0.5,
+   "gain": 0.36
+  },
+  {
+   "kind": "chime",
+   "start": 17.81,
+   "duration": 0.6,
+   "gain": 0.44
+  },
+  {
+   "kind": "whoosh",
+   "start": 18.23,
+   "duration": 0.44,
+   "gain": 0.38
+  },
+  {
+   "kind": "drop",
+   "start": 19.24,
+   "duration": 0.7,
+   "gain": 0.7
+  },
+  {
+   "kind": "pop",
+   "start": 20.07,
+   "duration": 0.3,
+   "gain": 0.35
+  },
+  {
+   "kind": "whoosh",
+   "start": 21.52,
+   "duration": 0.4,
+   "gain": 0.4
+  },
+  {
+   "kind": "tick",
+   "start": 21.95,
+   "duration": 0.15,
+   "gain": 0.3
+  },
+  {
+   "kind": "tick",
+   "start": 22.38,
+   "duration": 0.15,
+   "gain": 0.32
+  },
+  {
+   "kind": "tick",
+   "start": 22.8,
+   "duration": 0.15,
+   "gain": 0.34
+  },
+  {
+   "kind": "chime",
+   "start": 23.22,
+   "duration": 1.1,
+   "gain": 0.42
+  }
+ ]
+}

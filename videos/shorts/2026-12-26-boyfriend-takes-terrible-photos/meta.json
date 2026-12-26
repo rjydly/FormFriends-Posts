@@ -1,0 +1,33 @@
+{
+ "title": "You asked your boyfriend for one nice photo",
+ "topic": "Boyfriend takes terrible photos",
+ "duration": 24.6,
+ "caption": "Forty-seven shots and the trash can won. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#boyfriend",
+  "#couplescomedy",
+  "#relatable"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "47 TERRIBLE PHOTOS",
+ "outro": 21.72,
+ "poll": {
+  "question": "Who takes the worse photos?",
+  "a": "ME",
+  "b": "HIM",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=3.24s,3.83s who() draws longHair on top of raised holdBack so HER ponytail sliced off the left finger of peaceHand turning it into one stick -> moved HER backArm out to x=168 with peaceHand(1.20); t=2.48s ponytail clipped left edge of oneFingerHand -> moved HER backArm to x=136 with oneFingerHand(1.12); t=7.41s,7.90s ponytail overlapped left edge of held phone -> nudged HER backArm to x=154"
+ ],
+ "reserva": true
+}

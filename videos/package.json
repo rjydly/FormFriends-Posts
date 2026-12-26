@@ -1,0 +1,9 @@
+{
+  "name": "formfriends-videos",
+  "private": true,
+  "type": "module",
+  "description": "Render de shorts: Chromium sense pantalla + ffmpeg",
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

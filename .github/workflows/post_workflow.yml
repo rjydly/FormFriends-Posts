@@ -47,5 +47,7 @@ jobs:
             echo "No changes in posts.csv to commit."
           else
             git commit -m "update: mark post as Done"
+            # el vídeo diari també desa coses en aquest repo
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
             git push
           fi

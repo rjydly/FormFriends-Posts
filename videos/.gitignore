@@ -1,0 +1,6 @@
+*.mp4
+*.wav
+*.sfxpack
+node_modules/
+out/
+__pycache__/

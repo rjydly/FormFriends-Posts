@@ -1,0 +1,149 @@
+name: Vídeo diari
+
+on:
+  schedule:
+    - cron: "17 10 * * *" # cada dia a les 10:17 UTC (11:17 a l'hivern, 12:17 a l'estiu a Barcelona), lluny de l'hora d'Oops History
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = short nou amb Gemini · test = torna a renderitzar un short del repo i l'envia"
+        type: choice
+        options: [full, test, voices]
+        default: full
+      topic:
+        description: "Situació forçada (opcional, només mode full), p. ex. she steals your fries"
+        required: false
+      test_short:
+        description: "Carpeta de shorts/ per al mode test"
+        required: false
+        default: exemple-brunch
+
+      publish:
+        description: "Publicar a les xarxes? auto = el que digui PUBLICAR_CADA_DIA · yes = sí · no = només Telegram"
+        type: choice
+        options: [auto, "yes", "no"]
+        default: auto
+
+      chain:
+        description: "yes = quan acabi, en fa un altre i el deixa a la reserva, fins que s'acabi el límit"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+      fails:
+        description: "(intern) errors seguits de la cadena"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+  actions: write # la cadena de la reserva llança el següent
+
+env:
+  # Mentre sigui "no", el vídeo de cada dia només va a Telegram. Amb "yes" es publica sol.
+  PUBLICAR_CADA_DIA: "yes"
+
+concurrency:
+  group: daily-short${{ inputs.chain == 'yes' && '-reserva' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: videos
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: videos/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: videos/package-lock.json
+
+      - name: Instal·lar ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Dependències Python
+        run: pip install -r requirements.txt
+
+      - name: Dependències Node i Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Caché del model de Whisper
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ vars.WHISPER_MODEL || 'small.en' }}
+
+      - name: Baixar el paquet de sons (repo privat oops-sfx)
+        env:
+          SFX_TOKEN: ${{ secrets.SFX_TOKEN }}
+          SFX_REPO: ${{ github.repository_owner }}/oops-sfx
+        run: bash tools/fetch_sfx.sh sounds.sfxpack
+
+      - name: Generar el short i enviar-lo per Telegram
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+          TOPIC: ${{ inputs.topic }}
+          TEST_SHORT: ${{ inputs.test_short || 'exemple-brunch' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          GEMINI_THINKING_LEVEL: ${{ vars.GEMINI_THINKING_LEVEL }}
+          GEMINI_TTS_MODELS: ${{ vars.GEMINI_TTS_MODELS }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          TTS_STYLE: ${{ vars.TTS_STYLE }}
+          WHISPER_MODEL: ${{ vars.WHISPER_MODEL }}
+          REVIEW_ROUNDS: ${{ vars.REVIEW_ROUNDS }}
+          SFX_PACK: sounds.sfxpack
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          PUBLISH: ${{ (inputs.publish || 'auto') == 'auto' && env.PUBLICAR_CADA_DIA || inputs.publish }}
+        run: python pipeline/main.py
+
+      - name: Guardar el short al repo
+        if: success() && ((inputs.mode || 'full') != 'test' || inputs.publish == 'yes')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add shorts
+          git commit -m "Short automàtic $(date -u +%F) [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
+
+      - name: Desar el vídeo com a artefacte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: |
+            videos/out/final_short.mp4
+            videos/out/portada.jpg
+            videos/out/frames/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Cadena de la reserva, llançar el següent
+        if: ${{ !cancelled() && inputs.chain == 'yes' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+          OK: ${{ job.status }}
+          FAILS: ${{ inputs.fails }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: bash tools/chain.sh

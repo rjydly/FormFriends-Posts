@@ -1,0 +1,126 @@
+{
+ "topic": "She fell back asleep before brunch",
+ "title": "You Had Brunch Plans. She Fell Back Asleep.",
+ "cover": "SHE FELL BACK ASLEEP",
+ "poll": {
+  "question": "Who always falls back asleep?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 3
+ },
+ "caption": "She said five minutes. That was seven hours ago. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#girlfriend",
+  "#sleepy"
+ ],
+ "model": "Claude",
+ "sentences": [
+  {
+   "text": "You made plans with your girlfriend.",
+   "highlight": "girlfriend"
+  },
+  {
+   "text": "Brunch.",
+   "highlight": "Brunch"
+  },
+  {
+   "text": "Eleven a.m.",
+   "highlight": "Eleven"
+  },
+  {
+   "text": "Her idea.",
+   "highlight": "idea"
+  },
+  {
+   "text": "You showered.",
+   "highlight": "showered"
+  },
+  {
+   "text": "You ironed a shirt.",
+   "highlight": "ironed"
+  },
+  {
+   "text": "You even plucked the one weird eyebrow hair.",
+   "highlight": "eyebrow"
+  },
+  {
+   "text": "She fell back asleep.",
+   "highlight": "asleep"
+  },
+  {
+   "text": "Damn.",
+   "highlight": "Damn"
+  },
+  {
+   "text": "You call her.",
+   "highlight": "call"
+  },
+  {
+   "text": "Nothing.",
+   "highlight": "Nothing"
+  },
+  {
+   "text": "You call her seventeen times.",
+   "highlight": "seventeen"
+  },
+  {
+   "text": "Her phone is on silent.",
+   "highlight": "silent"
+  },
+  {
+   "text": "She is not.",
+   "highlight": "not"
+  },
+  {
+   "text": "At two p.m., she texts you.",
+   "highlight": "texts"
+  },
+  {
+   "text": "On my way.",
+   "highlight": "way"
+  },
+  {
+   "text": "She's lying.",
+   "highlight": "lying"
+  },
+  {
+   "text": "Literally.",
+   "highlight": "Literally"
+  },
+  {
+   "text": "In bed.",
+   "highlight": "bed"
+  },
+  {
+   "text": "So you go to her place to be angry in person.",
+   "highlight": "angry"
+  },
+  {
+   "text": "She says, five minutes.",
+   "highlight": "five"
+  },
+  {
+   "text": "It is now nine p.m.",
+   "highlight": "nine"
+  },
+  {
+   "text": "You both slept through dinner.",
+   "highlight": "dinner"
+  },
+  {
+   "text": "Damn.",
+   "highlight": "Damn"
+  },
+  {
+   "text": "Best brunch ever.",
+   "highlight": "Best"
+  },
+  {
+   "text": "Send this to your sleepy one.",
+   "highlight": "sleepy"
+  }
+ ]
+}

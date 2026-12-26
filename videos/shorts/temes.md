@@ -1,0 +1,7 @@
+# Temes dels últims 30 vídeos
+
+Gemini llegeix aquesta llista abans de cada vídeo i no en pot repetir cap. S'actualitza sola: el més nou a dalt i, a partir de 30, en surt el més antic.
+Per vetar un tema a mà, afegeix-hi una línia igual.
+
+- 2026-12-26 · Boyfriend takes terrible photos · You asked your boyfriend for one nice photo
+- 2026-12-26 · She fell back asleep before brunch · You Had Brunch Plans. She Fell Back Asleep.
