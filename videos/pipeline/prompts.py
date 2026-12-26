@@ -1,15 +1,26 @@
 """Prompts de cada etapa. La skill sencera va sempre com a instrucció de sistema."""
 import json
 
+import catch
+
 # Com ha de llegir la veu (Gemini TTS). S'envia a part del text: no surt mai a l'àudio.
 VOICE_STYLE = (
     "don't make huge gaps between sentences. speaking rapidly but evenly, like a narrator of a fast-paced short video. "
     "pronounce every word fully and clearly, keep the same speed from start to finish, flow straight from one sentence "
-    "into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated. "
-    "very important: the word \"Damn\" is the punchline and the only exception. every time it appears, say it slowly and heavily stressed, "
-    "clearly louder than the words around it, stretching the vowel for about half a second, dry and resigned. "
+    "into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated"
+)
+# S'hi afegeix quan el guió porta una de les paraules de catch.py.
+VOICE_CATCH = (
+    ". very important: {what} the punchline and the only exception. every time it appears as a sentence on its own, say it slowly and heavily "
+    "stressed, clearly louder than the words around it, stretching the vowel for about half a second, dry and resigned. "
     "then go straight back to the normal fast pace"
 )
+
+
+def voice_style(script):
+    found = [f'"{p.rstrip(".")}"' for p in catch.used(script)]
+    return VOICE_STYLE + (VOICE_CATCH.format(what=" and ".join(found) + (" is" if len(found) == 1 else " are")) if found else "")
+
 
 SFX_KINDS = [
     "whoosh", "whoosh_heavy", "transition", "riser", "passby", "boom", "impact", "impact_metal", "impact_ice",
@@ -47,6 +58,7 @@ Rules:
 - English, 55-85 words. Clean TTS punctuation, no em-dashes, no emojis, no quotation marks. Hours in words ("eleven a.m.").
 - Every sentence must be drawable: something happens, or there is an object, a face or a message to show.
 - One highlight word per sentence (it must appear literally in that sentence).
+{catchphrase}
 - The LAST sentence is the call to send it (4 to 8 words). It is spoken over the closing card.
 
 Return ONLY this JSON:
@@ -147,7 +159,7 @@ Also:
 - SPACE: heads are ~205*s px wide. Leave gaps so that nobody covers another face, and keep heads below y = 610 on screen
   after the camera zoom, because badges and stamps sit at y = 540.
 - BADGES: few. They add a second joke (a counter, a time, a dry comment) and never repeat the subtitle.
-- TIMING: the reaction lands exactly on the catchphrase word ("Damn."): cut to a close-up, dead stare, almost no movement.
+- TIMING: the reaction lands exactly on the catchphrase ("Damn.", "Of course."...): cut to a close-up, dead stare, almost no movement.
 - PARTS: part 2 continues with SCENES.push(...) and FLASHES.push(...).
 === REFERENCE scenes.js ===
 {example}
@@ -229,7 +241,8 @@ Return ONLY the JSON object."""
 
 def stage_a(used, forced_topic=None):
     forced = f"The situation for this video is fixed: {forced_topic}\n" if forced_topic else ""
-    return STAGE_A.format(used="\n".join(f"- {u}" for u in used) or "- (none yet)", forced=forced)
+    return STAGE_A.format(used="\n".join(f"- {u}" for u in used) or "- (none yet)", forced=forced,
+                          catchphrase=catch.rule())
 
 
 def _json(words):

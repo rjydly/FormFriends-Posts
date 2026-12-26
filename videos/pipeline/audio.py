@@ -3,10 +3,13 @@
 Mesurat en àudios reals: després de l'última paraula hi ha silenci i, als últims ~0,2 s, un soroll a volum
 màxim (RMS entre -3 i -7 dBFS, clipejat). La veu no passa de -10 dBFS.
 """
+import re
 import subprocess
 import wave
 
 import numpy as np
+
+import catch
 
 RATE_WINDOW = 0.6   # només es mira el final de l'àudio
 LOUD_DB = -9.0      # RMS de 10 ms per sobre d'això...
@@ -44,8 +47,7 @@ def trim_end_burst(wav_path):
 
 
 PAUSE = 0.26        # silenci entre frases
-PAUSE_CATCH = 0.55  # abans i després de la paraula de sempre ("Damn."): el silenci és mig acudit
-CATCH = {"damn", "great", "cool", "perfect", "hell"}
+PAUSE_CATCH = 0.55  # abans i després de la paraula de l'acudit ("Damn.", vegeu catch.py): el silenci és mig acudit
 QUIET_DB = -42.0
 
 
@@ -77,6 +79,7 @@ def tighten(wav_path, words):
     Retorna (paraules, segons retallats). Les pauses de dins d'una frase no es toquen."""
     x, rate = _read(wav_path)
     ends = [i for i, w in enumerate(words) if w["w"].rstrip("\"')")[-1:] in ".!?"]
+    strong = {k for a, b in catch.spans(words) for k in range(a, b + 1)}
     cuts = []  # (inici, final) dels trossos que es treuen
     out = [dict(w) for w in words]
     for n, i in enumerate(ends[:-1]):
@@ -85,7 +88,7 @@ def tighten(wav_path, words):
         if not run:
             continue
         out[i]["e"], out[i + 1]["s"] = max(run[0], a["s"] + 0.05), min(run[1], b["e"] - 0.05)  # l'àudio és més precís que Whisper
-        keep = PAUSE_CATCH if {a["w"].lower().strip(".,!?"), b["w"].lower().strip(".,!?")} & CATCH else PAUSE
+        keep = PAUSE_CATCH if {i, i + 1} & strong else PAUSE
         if run[1] - run[0] > keep + 0.03:
             cuts.append((run[0] + keep * 0.6, run[1] - keep * 0.4))
     if not cuts:
@@ -109,38 +112,50 @@ def tighten(wav_path, words):
     return out, sum(c1 - c0 for c0, c1 in cuts)
 
 
-EMPHASIS = {"damn"}
-SLOW_TO, MAX_SLOW = 0.55, 1.45  # segons que ha de durar la paraula, i com a molt quantes vegades s'allarga
+MAX_SLOW = 1.45  # com a molt, quantes vegades s'allarga
 LOUDER_DB, MAX_GAIN_DB = 3.0, 9.0  # per sobre del volum mitjà de la veu
 
 
-def emphasize(wav_path, words):
-    """«Damn.» dit sol: una mica més lent (sense canviar el to) i més fort que la resta. Gemini TTS només en fa cas a mitges.
+def _slow_target(text):
+    """Segons que ha de durar: 0,55 per a una síl·laba («Damn.») i 0,2 més per cada altra."""
+    count = sum(max(1, len(re.findall(r"[aeiouy]+", re.sub(r"e$", "", w)))) for w in re.sub(r"[^a-z ]", "", text.lower()).split())
+    return 0.35 + 0.2 * count
 
-    Retorna (paraules amb els temps nous, quantes n'ha canviat)."""
+
+def emphasize(wav_path, words):
+    """Les paraules de l'acudit (catch.py): una mica més lentes, sense canviar el to, i més fortes que la resta.
+
+    Gemini TTS només en fa cas a mitges. Retorna (paraules amb els temps nous, frases que ha canviat)."""
     x, rate = _read(wav_path)
     rms = lambda a: 20 * np.log10(np.sqrt(np.mean(a ** 2)) + 1e-9)
-    end = lambda w: w["w"].rstrip("\"')")[-1:] in ".!?"
     voice = rms(np.concatenate([x[int(w["s"] * rate):int(w["e"] * rate)] for w in words]))
-    out, parts, at, shift, done = [], [], 0, 0.0, 0
-    for i, w in enumerate(words):
-        alone = end(w) and (i == 0 or end(words[i - 1]))
-        new = {**w, "s": round(w["s"] + shift, 2)}
-        if alone and w["w"].lower().strip(".,!?\"'") in EMPHASIS:
-            a, b = int(w["s"] * rate), int(w["e"] * rate)
-            slow = min(MAX_SLOW, max(1.0, SLOW_TO / (w["e"] - w["s"])))
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-", "-af", f"atempo={1 / slow:.4f}",
-                                  "-f", "f32le", "-"], input=x[a:b].astype("<f4").tobytes(), capture_output=True, check=True).stdout
-            y = np.frombuffer(raw, dtype="<f4").copy()
-            gain = 10 ** (min(MAX_GAIN_DB, max(0.0, voice + LOUDER_DB - rms(y))) / 20)
-            y *= min(gain, max(1.0, 0.95 / (np.abs(y).max() + 1e-9)))
-            fade = rate // 200
-            y[:fade] *= np.linspace(0, 1, fade)
-            y[-fade:] *= np.linspace(1, 0, fade)
-            parts += [x[at:a], y]
-            at, done = b, done + 1
-            shift += (len(y) - (b - a)) / rate
-        out.append({**new, "e": round(w["e"] + shift, 2)})
+    out, parts, at, shift, done = [dict(w) for w in words], [], 0, 0.0, []
+    move = lambda i, f: out[i].update(s=round(f(words[i]["s"]), 2), e=round(f(words[i]["e"]), 2))
+    after = 0
+    for first, last in catch.spans(words):
+        for i in range(after, first):
+            move(i, lambda t: t + shift)
+        t0, t1 = words[first]["s"], words[last]["e"]
+        text = " ".join(w["w"] for w in words[first:last + 1])
+        a, b = int(t0 * rate), int(t1 * rate)
+        slow = min(MAX_SLOW, max(1.0, _slow_target(text) / (t1 - t0)))
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-", "-af", f"atempo={1 / slow:.4f}",
+                              "-f", "f32le", "-"], input=x[a:b].astype("<f4").tobytes(), capture_output=True, check=True).stdout
+        y = np.frombuffer(raw, dtype="<f4").copy()
+        gain = 10 ** (min(MAX_GAIN_DB, max(0.0, voice + LOUDER_DB - rms(y))) / 20)
+        y *= min(gain, max(1.0, 0.95 / (np.abs(y).max() + 1e-9)))
+        fade = rate // 200
+        y[:fade] *= np.linspace(0, 1, fade)
+        y[-fade:] *= np.linspace(1, 0, fade)
+        real = len(y) / (b - a)
+        for i in range(first, last + 1):
+            move(i, lambda t: t0 + shift + (t - t0) * real)
+        parts += [x[at:a], y]
+        at, after = b, last + 1
+        shift += (len(y) - (b - a)) / rate
+        done.append(text)
+    for i in range(after, len(words)):
+        move(i, lambda t: t + shift)
     if done:
         with wave.open(str(wav_path), "wb") as f:
             f.setnchannels(1)

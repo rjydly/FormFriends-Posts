@@ -46,7 +46,7 @@ TAIL = 1.4  # segons que la targeta final es queda a la pantalla quan s'acaba la
 TEXT_MODELS = model_list("GEMINI_MODELS", "gemini-4-helium,gemini-4-hydrogen,gemini-3.8-flash")
 TTS_MODELS = model_list("GEMINI_TTS_MODELS", "")
 TTS_VOICE = os.environ.get("TTS_VOICE") or "Puck"
-TTS_STYLE = os.environ.get("TTS_STYLE") or prompts.VOICE_STYLE
+TTS_STYLE = os.environ.get("TTS_STYLE") or ""  # buit = el de prompts.voice_style()
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL") or "small.en"
 LAST_TOPICS = 30  # quants vídeos enrere no es poden repetir
 TOPICS_MD = SHORTS / "temes.md"
@@ -144,7 +144,7 @@ def validate(folder, start, end):
 
 def make_voice(g, script, out_wav):
     try:
-        return g.tts(TTS_MODELS, script, TTS_VOICE, str(out_wav), TTS_STYLE)
+        return g.tts(TTS_MODELS, script, TTS_VOICE, str(out_wav), TTS_STYLE or prompts.voice_style(script))
     except GeminiError as e:
         if os.environ.get("EDGE_TTS_FALLBACK", "1") == "0":
             raise
@@ -271,7 +271,7 @@ def voice_over(g, folder, data):
         voice_dur = media_duration(wav)
     words, strong = audio.emphasize(wav, words)
     if strong:
-        print(f"[veu] «Damn» més lent i més fort: {strong} cops")
+        print(f"[veu] més lent i més fort: {', '.join(strong)}")
         voice_dur = media_duration(wav)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k",
                     str(folder / "voice.mp3")], check=True)

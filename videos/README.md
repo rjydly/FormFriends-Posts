@@ -4,7 +4,7 @@ Cada dia, GitHub Actions fa sol un vídeo curt (20-32 s) d'humor de parella amb 
 *"You made plans with your girlfriend. She fell back asleep. Damn."* Tot amb serveis gratuïts.
 
 1. **Guió** (Gemini): tria una situació nova i escriu l'acudit. No repeteix cap tema dels últims 30 vídeos, apuntats a `shorts/temes.md`.
-2. **Veu** (Gemini TTS), amb la mateixa veu i el mateix prompt que Oops History. Si falla, Edge TTS. Els silencis massa llargs entre frases es retallen, i cada «Damn.» s'allarga i s'apuja una mica.
+2. **Veu** (Gemini TTS), amb la mateixa veu i el mateix prompt que Oops History. Si falla, Edge TTS. Els silencis massa llargs entre frases es retallen, i la paraula de l'acudit («Damn.», «Of course.»...) s'allarga i s'apuja una mica. Les paraules es canvien a `pipeline/catch.py`.
 3. **Temps de cada paraula** amb Whisper.
 4. **Animació** (Gemini): escriu només les escenes. El ninot, la parella de sempre, el llit, el mòbil, els missatges i els subtítols surten de `skill/`.
    Es prova al navegador i, si falla, Gemini ho repara. Després mira captures i corregeix el que es vegi malament.

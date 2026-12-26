@@ -28,7 +28,7 @@ that comes to mind. Friends are welcome too, about 1 video in 5.
 **Never:** cheating, jealousy or control played as cute, insults, body or weight jokes, sexual content, minors, "women are like this, men are like that",
 real people or brands. Alternate who is the disaster: her, him, or both. Partners can be any gender.
 
-**Language:** natural spoken English. The narrator's catchphrase is a one-word sentence, normally "Damn." (also "Great.", "Cool.", "Perfect.").
+**Language:** natural spoken English. The narrator's catchphrase is a sentence of one or two words, like "Damn." or "Of course."; the request says which ones fit this video.
 Nothing stronger than "damn" or "hell": the networks limit videos with strong swearing.
 
 ## 1. Scriptwriting Method (deadpan comedy)
@@ -38,7 +38,7 @@ Nothing stronger than "damn" or "hell": the networks limit videos with strong sw
 - **Very short sentences.** Most have 2 to 7 words. The laugh is in the full stop, so the punchline is its own sentence and its funniest word comes last.
 - **Specific beats generic:** "You call her seventeen times" beats "you call her many times". "You ironed a shirt" beats "you got ready".
 - **Say less than the picture:** the voice states the fact flatly and the drawing shows the disaster ("Her phone is on silent. She is not." over a girl snoring).
-- **One catchphrase word, two or three times at most** ("Damn."), each time for a worse or better reason. The last one can flip its meaning.
+- **One catchphrase, the same one two or three times** ("Damn."), each time for a worse or better reason. The last one can flip its meaning, or become a tender one ("Worth it.").
 - **A mid-video surprise** (a lie, a time jump, a text message) and then **a warm turn** right before the end.
 - **The last sentence always tells the viewer to send it or tag someone:** "Send this to your sleepy one." 4 to 8 words, tied to the joke. It is spoken over the FormFriends
   closing card, which the pipeline draws by itself with the poll you write. Do not mention the website in the voice.
