@@ -21,9 +21,9 @@ The reference joke, in one breath: *"You made plans with your girlfriend. She fe
 3. **Escalation:** it starts normal and each beat is a bit more ridiculous than the last.
 4. **Affection:** the last joke turns warm. They annoy each other AND they would not change it.
 
-**Good territory:** sleeping, being late, "I'm five minutes away", stealing fries or hoodies, choosing where to eat, "I'm fine", the 40-minute goodbye,
-watching an episode without the other, cold feet in bed, the thermostat, packing, IKEA, group photos, sharing a blanket, replying "k", long voice messages,
-plans that nobody wants to go to, meeting the parents, the plant they were both supposed to water. Friends are welcome too, about 1 video in 5.
+**Good territory:** all of a couple's ordinary life: home, chores, food, sleep, phones, errands, plans, travel, family, pets, weather, money, hobbies, seasons,
+being ill, small habits. No list of ideas here on purpose: INVENT the situation yourself, from a precise moment you can picture, not the first cliché
+that comes to mind. Friends are welcome too, about 1 video in 5.
 
 **Never:** cheating, jealousy or control played as cute, insults, body or weight jokes, sexual content, minors, "women are like this, men are like that",
 real people or brands. Alternate who is the disaster: her, him, or both. Partners can be any gender.
