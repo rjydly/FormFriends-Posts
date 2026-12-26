@@ -1,6 +1,7 @@
 """Les paraules de l'acudit: frases d'una o dues paraules que es diuen soles, lentes i amb èmfasi.
 
 Per afegir-ne o treure'n n'hi ha prou de tocar aquestes llistes: les fan servir el guió, la veu i l'àudio."""
+import os
 import random
 import re
 
@@ -41,7 +42,8 @@ def used(script):
 
 def rule(rnd=random.random):
     """La norma d'aquest vídeo per al guió."""
-    if rnd() < MAIN_SHARE:
+    want = os.environ.get("CATCHPHRASE") or "auto"  # auto, damn o other
+    if want == "damn" or want != "other" and rnd() < MAIN_SHARE:
         pick = f'the catchphrase of this video is "{MAIN}"'
     else:
         options = "; ".join(f"{tone}: {' '.join(p)}" for tone, p in OTHERS.items())

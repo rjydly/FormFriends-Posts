@@ -13,6 +13,11 @@ on:
       topic:
         description: "Situació forçada (opcional, només mode full), p. ex. she steals your fries"
         required: false
+      catchphrase:
+        description: "Paraula de l'acudit: auto = Damn a 6 de cada 10 · damn = Damn · other = una altra, la tria Gemini"
+        type: choice
+        options: [auto, damn, other]
+        default: auto
       test_short:
         description: "Carpeta de shorts/ per al mode test"
         required: false
@@ -95,6 +100,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'full' }}
           TOPIC: ${{ inputs.topic }}
+          CATCHPHRASE: ${{ inputs.catchphrase }}
           TEST_SHORT: ${{ inputs.test_short || 'exemple-brunch' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
