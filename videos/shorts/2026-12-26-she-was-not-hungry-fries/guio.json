@@ -1,0 +1,78 @@
+{
+ "topic": "She said she was not hungry then ate his fries",
+ "title": "You Ordered Fries. She Said She Was Not Hungry.",
+ "cover": "SHE WAS NOT HUNGRY",
+ "poll": {
+  "question": "Who steals more fries?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 4
+ },
+ "caption": "The napkin pile is a sovereign nation now. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#frenchfries",
+  "#relatable"
+ ],
+ "model": "gemini-3.8-flash",
+ "sentences": [
+  {
+   "text": "You order dinner with your girlfriend.",
+   "highlight": "girlfriend"
+  },
+  {
+   "text": "You offer to buy her fries.",
+   "highlight": "fries"
+  },
+  {
+   "text": "She says she is not hungry.",
+   "highlight": "hungry"
+  },
+  {
+   "text": "Your food arrives.",
+   "highlight": "arrives"
+  },
+  {
+   "text": "Her hand arrives immediately.",
+   "highlight": "immediately"
+  },
+  {
+   "text": "Damn.",
+   "highlight": "Damn"
+  },
+  {
+   "text": "She takes the crispy ones.",
+   "highlight": "crispy"
+  },
+  {
+   "text": "She takes the long ones.",
+   "highlight": "long"
+  },
+  {
+   "text": "Now she has built her own napkin pile.",
+   "highlight": "pile"
+  },
+  {
+   "text": "You have four cold fries left.",
+   "highlight": "four"
+  },
+  {
+   "text": "She asks why you look stressed.",
+   "highlight": "stressed"
+  },
+  {
+   "text": "You push the basket toward her.",
+   "highlight": "basket"
+  },
+  {
+   "text": "Damn.",
+   "highlight": "Damn"
+  },
+  {
+   "text": "Send this to your fry thief.",
+   "highlight": "thief"
+  }
+ ]
+}

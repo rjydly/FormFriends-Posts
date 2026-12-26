@@ -36,6 +36,12 @@ const B = {
   damn2: say('damn', 1),
 };
 
+// Cuts: a moment before the first word of each sentence (0.35 s before the first Damn, so the stare lands in silence)
+const C = {
+  s02: say('you', 1) - 0.08, s03: say('she') - 0.08, s04: say('your', 1) - 0.08, s05: say('her', 1) - 0.06, s06: B.damn1 - 0.35, s07: say('she', 2) - 0.06,
+  s08: say('she', 3) - 0.12, s09: B.now - 0.06, s10: say('you', 2) - 0.08, s11: say('she', 5) - 0.08, s12: say('you', 4) - 0.08, end: say('send') + 0.1,
+};
+
 const WAITER = { outfit: 'suit', bodyCol: '#f5efe2', trimCol: '#141216', hairCol: '#4b382a', mustache: true };
 
 const FRY_R = rng(202509);
@@ -619,7 +625,7 @@ function s01(t) {
   const h2 = joy ? hop(t, 10, 28, 0.5) : 0;
   const himX = lerp(-240, 285, uIn);
   const herX = lerp(1320, 795, uIn);
-  const camZ = lerp(1.44, 1.04, easeOut3(rango(t, 0, 0.52))) + 0.03 * rango(t, 0.52, 1.32);
+  const camZ = lerp(1.44, 1.04, easeOut3(rango(t, 0, 0.52))) + 0.03 * rango(t, 0.52, C.s02);
 
   W(() => {
     applyCam(ctx, camZ, 540, 1240, shakeAt(t, 0.44, 0.35, 13));
@@ -822,7 +828,7 @@ function s04(t) {
   const locked = t >= B.arrives;
 
   W(() => {
-    cam(t, B.food - 0.16, 4.86, 1.04, 1.11, 1260, shakeAt(t, B.arrives, 0.32, 12));
+    cam(t, B.food - 0.16, C.s05, 1.04, 1.11, 1260, shakeAt(t, B.arrives, 0.32, 12));
     ctx.fillStyle = '#57999f';
     ctx.fillRect(-440, -400, 1960, 2800);
     ctx.strokeStyle = 'rgba(255,255,255,0.22)';
@@ -882,8 +888,8 @@ function s04(t) {
 
     if (locked) {
       drawCrunchBurst(trayX + 125, 1410, rango(t, B.arrives, B.arrives + 0.42), 180, '#ffdf75');
-      drawStarSpark(trayX + 260, 1330, 24 * Math.max(0.1, 1 - rango(t, B.arrives, 4.86)), '#fff8c8', t);
-      drawStarSpark(trayX - 40, 1355, 18 * Math.max(0.1, 1 - rango(t, B.arrives, 4.86)), '#ffe47a', -t);
+      drawStarSpark(trayX + 260, 1330, 24 * Math.max(0.1, 1 - rango(t, B.arrives, C.s05)), '#fff8c8', t);
+      drawStarSpark(trayX - 40, 1355, 18 * Math.max(0.1, 1 - rango(t, B.arrives, C.s05)), '#ffe47a', -t);
     }
   });
 
@@ -892,7 +898,7 @@ function s04(t) {
 
 // ===== SCENE 5: 4.86 -> 6.46 s | "Her hand arrives immediately." =====
 function s05(t) {
-  const himU = smooth(rango(t, 4.86, 5.56));
+  const himU = smooth(rango(t, C.s05, C.s05 + 0.7));
   const grab = t >= B.immediately;
   const hitU = rango(t, B.immediately, B.immediately + 0.45);
   const strikeU = easeOut3(rango(t, B.arrives2 + 0.02, B.immediately));
@@ -901,10 +907,10 @@ function s05(t) {
     : t < B.arrives2 + 0.02 ? lerp(1360, 1310, smooth(rango(t, B.hand, B.arrives2)))
     : !grab ? lerp(1310, 580, strikeU)
     : lerp(580, 1380, pullU);
-  const tremble = grab && t < 6.0 ? Math.sin((t - B.immediately) * 44) * 5 * (1 - rango(t, B.immediately, 6.0)) : 0;
+  const tremble = grab && t < B.immediately + 0.42 ? Math.sin((t - B.immediately) * 44) * 5 * (1 - rango(t, B.immediately, B.immediately + 0.42)) : 0;
 
   W(() => {
-    cam(t, 4.86, 6.46, 1.0, 1.06, 1210, shakeAt(t, B.immediately, 0.38, 16));
+    cam(t, C.s05, C.s06, 1.0, 1.06, 1210, shakeAt(t, B.immediately, 0.38, 16));
     drawOverheadTable(t);
 
     sodaCup(190, 1075, 1.05, '#2a8fb0', true);
@@ -968,9 +974,9 @@ function s05(t) {
 
 // ===== SCENE 6: 6.46 -> 7.08 s | "Damn." (THUMBNAIL: cover = true) =====
 function s06(t) {
-  const push = t >= B.damn1 ? lerp(1.04, 1.08, easeOut3(rango(t, B.damn1, B.damn1 + 0.16))) : lerp(1.0, 1.04, rango(t, 6.46, B.damn1));
-  const crumbU = rango(t, 6.46, 7.08);
-  const escX = lerp(895, 965, rango(t, 6.46, 7.08));
+  const push = t >= B.damn1 ? lerp(1.04, 1.16, smooth(rango(t, B.damn1, B.damn1 + 0.55))) : lerp(1.0, 1.04, rango(t, C.s06, B.damn1));
+  const crumbU = rango(t, C.s06, C.s07);
+  const escX = lerp(895, 965, rango(t, C.s06, C.s07));
 
   W(() => {
     applyCam(ctx, push, 460, 1180, null);
@@ -1020,7 +1026,7 @@ function s07(t) {
   const herHip = 1550;
 
   W(() => {
-    cam(t, 7.08, 8.31, 1.02, 1.09, 1255, shakeAt(t, B.crispy, 0.28, 9), 555);
+    cam(t, C.s07, C.s08 + 0.3, 1.02, 1.09, 1255, shakeAt(t, B.crispy, 0.28, 9), 555);
     drawDinerBooth(t, 'sunset');
 
     drawBoothBack(285, 1245, 290, 345, '#b82d3e');
@@ -1068,13 +1074,13 @@ function s07(t) {
 }
 
 const SCENES = [
-  { start: 0, end: 1.62, fade: 0, fn: s01 },
-  { start: 1.32, end: 2.82, fade: 0.08, fn: s02 },
-  { start: 2.52, end: 4.14, fade: 0.08, fn: s03 },
-  { start: 3.84, end: 5.16, fade: 0.08, fn: s04 },
-  { start: 4.86, end: 6.76, fade: 0.08, fn: s05 },
-  { start: 6.46, end: 7.38, fade: 0.08, fn: s06, cover: true },
-  { start: 7.08, end: 8.31, fade: 0.08, fn: s07 },
+  { start: 0, end: C.s02 + 0.3, fade: 0, fn: s01 },
+  { start: C.s02, end: C.s03 + 0.3, fade: 0.08, fn: s02 },
+  { start: C.s03, end: C.s04 + 0.3, fade: 0.08, fn: s03 },
+  { start: C.s04, end: C.s05 + 0.3, fade: 0.08, fn: s04 },
+  { start: C.s05, end: C.s06 + 0.3, fade: 0.08, fn: s05 },
+  { start: C.s06, end: C.s07 + 0.3, fade: 0.08, fn: s06, cover: true },
+  { start: C.s07, end: C.s08 + 0.3, fade: 0.08, fn: s07 },
 ];
 
 const FLASHES = [
@@ -1263,7 +1269,7 @@ function s08(t) {
   const rulerSc = t < B.long - 0.16 ? 0 : lerp(1.65, 1.0, slamU);
 
   W(() => {
-    cam(t, 8.01, 9.66, 1.01, 1.08, 1220, shakeAt(t, B.long, 0.30, 13));
+    cam(t, C.s08, C.s09 + 0.3, 1.01, 1.08, 1220, shakeAt(t, B.long, 0.30, 13));
     drawOverheadTable(t, { sq: 60 });
 
     disc(855, 815, 76, '#fff8ed', 7);
@@ -1328,7 +1334,7 @@ function s09(t) {
   const handTargetY = flagSet ? 1335 : 1190;
 
   W(() => {
-    cam(t, 9.36, 11.74, 1.0, 1.07, 1245, shakeAt(t, B.pile, 0.30, 11));
+    cam(t, C.s09, C.s10 + 0.3, 1.0, 1.07, 1245, shakeAt(t, B.pile, 0.30, 11));
     drawDinerBooth(t, 'purple');
 
     drawBoothBack(225, 1240, 275, 345, '#9d2736');
@@ -1381,10 +1387,10 @@ function s09(t) {
 function s10(t) {
   const coldOn = t >= B.four;
   const shiv = coldOn ? Math.sin(t * 36) * 2.4 : 0;
-  const crumbU = rango(t, 11.44, 13.50);
+  const crumbU = rango(t, C.s10, C.s11 + 0.3);
 
   W(() => {
-    cam(t, 11.44, 13.50, 1.0, 1.07, 1300, shakeAt(t, B.four, 0.28, 10));
+    cam(t, C.s10, C.s11 + 0.3, 1.0, 1.07, 1300, shakeAt(t, B.four, 0.28, 10));
     fillSky([[0, '#071020'], [0.46, '#112540'], [0.78, '#1a3554'], [1, '#0e1d33']]);
     poly([[355, 220], [725, 220], [990, 1780], [90, 1780]], 'rgba(135,215,255,0.14)', 0);
     drawRadialGlow(540, 1320, 520, 'rgba(135,220,255,0.22)', 'rgba(110,195,255,0)');
@@ -1464,7 +1470,7 @@ function s11(t) {
   const herHip = 1555;
 
   W(() => {
-    cam(t, 13.20, 15.06, 1.01, 1.07, 1235, shakeAt(t, B.stressed, 0.28, 12));
+    cam(t, C.s11, C.s12 + 0.3, 1.01, 1.07, 1235, shakeAt(t, B.stressed, 0.28, 12));
     drawDinerBooth(t, 'night');
 
     drawBoothBack(285, 1230, 290, 345, '#8c2234');
@@ -1525,8 +1531,8 @@ function s12(t) {
   const slideU = smooth(rango(t, B.push - 0.06, B.herEnd));
   const basketX = lerp(398, 635, slideU);
   const leanU = smooth(rango(t, B.herEnd, B.damn2 + 0.35));
-  const damnFlash = t >= B.damn2 - 0.08 && t < B.damn2 + 0.16;
-  const warm = t >= B.damn2 + 0.16;
+  const damnFlash = t >= B.damn2 - 0.08 && t < B.damn2 + 0.42;
+  const warm = t >= B.damn2 + 0.42;
   const himX = 312 + 34 * leanU;
   const herX = 768 - 34 * leanU;
   const himHip = 1555;
@@ -1535,7 +1541,7 @@ function s12(t) {
   const pushHandX = holdCenter ? 540 : basketX - 78;
   const pushHandY = holdCenter ? 1532 : 1562;
   const toastUp = easeOutBack(rango(t, B.herEnd - 0.06, B.herEnd + 0.26));
-  const camZ = lerp(1.02, 1.13, smooth(rango(t, 16.05, 17.14)));
+  const camZ = lerp(1.02, 1.13, smooth(rango(t, B.damn2 - 0.25, C.end)));
 
   W(() => {
     applyCam(ctx, camZ, 540, 1210, null);
@@ -1558,7 +1564,7 @@ function s12(t) {
       ctx.fill();
     }
 
-    drawRadialGlow(540, 1240, 480 + (warm ? 160 * smooth(rango(t, B.damn2 + 0.16, 17.14)) : 0), 'rgba(255,180,150,0.34)', 'rgba(255,140,145,0)');
+    drawRadialGlow(540, 1240, 480 + (warm ? 160 * smooth(rango(t, B.damn2 + 0.42, C.end)) : 0), 'rgba(255,180,150,0.34)', 'rgba(255,140,145,0)');
 
     drawBoothBack(310, 1235, 310, 345, '#5e1e30');
     drawBoothBack(770, 1235, 310, 345, '#5e1e30');
@@ -1609,11 +1615,11 @@ function s12(t) {
 }
 
 SCENES.push(
-  { start: 8.01, end: 9.66, fade: 0.30, fn: s08 },
-  { start: 9.36, end: 11.74, fade: 0.08, fn: s09 },
-  { start: 11.44, end: 13.50, fade: 0.08, fn: s10 },
-  { start: 13.20, end: 15.06, fade: 0.08, fn: s11 },
-  { start: 14.76, end: 17.14, fade: 0.30, fn: s12 }
+  { start: C.s08, end: C.s09 + 0.3, fade: 0.30, fn: s08 },
+  { start: C.s09, end: C.s10 + 0.3, fade: 0.08, fn: s09 },
+  { start: C.s10, end: C.s11 + 0.3, fade: 0.08, fn: s10 },
+  { start: C.s11, end: C.s12 + 0.3, fade: 0.08, fn: s11 },
+  { start: C.s12, end: C.end, fade: 0.30, fn: s12 }
 );
 
 FLASHES.push(
