@@ -294,6 +294,23 @@ def summary(results):
     return "\n".join(lines)
 
 
+def _buffer_owner():
+    """Correu del compte de Buffer, mig tapat. No s'escriu mai al registre."""
+    if not _ascii("BUFFER_ACCESS_TOKEN"):
+        return ""
+    try:
+        fields = [f["name"] for f in (_buffer('query { __type(name: "Account") { fields { name } } }').get("__type") or {}).get("fields") or []]
+        print(f"[compte] camps: {fields}")
+        email = _buffer("query { account { email } }")["account"]["email"] if "email" in fields else ""
+    except (PublishError, requests.RequestException, KeyError, TypeError):
+        email = ""
+    print(f"[compte] correu trobat: {'sí' if email else 'no'}")
+    if "@" not in email:
+        return ""
+    user, domain = email.split("@", 1)
+    return f"\n\n👤 compte de Buffer: {user[:3]}***{user[-2:] if len(user) > 6 else ''}@{domain}"
+
+
 def check():
     import telegram
     found, problems = accounts()
@@ -329,7 +346,7 @@ def check():
                 print(f"[buffer] {name}: {e}")
     text = "🔌 Comptes per publicar (no s'ha publicat res)\n\n" + "\n".join(lines)
     print(text)
-    telegram.send_message(text)
+    telegram.send_message(text + _buffer_owner())  # el correu, només per Telegram: el registre de GitHub és públic
     return 1 if not found else 0
 
 
