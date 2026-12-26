@@ -303,6 +303,15 @@ def check():
     lines += [f"⚠️ falta el secret {k}" for k in ("GEMINI_API_KEY", "SFX_TOKEN") if not _ascii(k)]
     where = "formfriends.com (FTP)" if has_ftp() else "Zernio" if _ascii("ZERNIO_API_KEY") else "la branca video-temporal de GitHub"
     lines.append(f"📦 el vídeo es puja a: {where}")
+    if _ascii("BUFFER_ACCESS_TOKEN"):  # qui és de debò cada compte: el nom visible pot no ser l'usuari
+        try:
+            fields = [f["name"] for f in (_buffer('query { __type(name: "Channel") { fields { name } } }').get("__type") or {}).get("fields") or []]
+            ask = " ".join(f for f in ("name", "displayName", "service", "externalLink", "isDisconnected") if f in fields)
+            for org in _buffer("query { account { organizations { id name } } }")["account"]["organizations"]:
+                for c in _buffer("query($id: OrganizationId!) { channels(input: { organizationId: $id }) { %s } }" % ask, {"id": org["id"]})["channels"]:
+                    print(f"[canal] {c}")
+        except (PublishError, requests.RequestException, KeyError, TypeError) as e:
+            print(f"[canal] {e}")
     if _ascii("BUFFER_ACCESS_TOKEN"):  # els camps que fem servir han d'existir a l'API de Buffer d'avui
         need = {"CreatePostInput": ["channelId", "text", "assets", "needsApproval", "mode", "schedulingType", "metadata"],
                 "InstagramPostMetadataInput": ["type", "shouldShareToFeed", "isAiGenerated"],
