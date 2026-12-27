@@ -1,0 +1,38 @@
+{
+ "title": "You Bought a Bookshelf. He Ripped Up the Manual.",
+ "topic": "Boyfriend rips up bookshelf manual and hides it taped in his pocket",
+ "duration": 26.0,
+ "caption": "Six mystery screws and one brave coaster holding it all together. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#couplecomedy",
+  "#flatpack",
+  "#diyfail"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "HE RIPPED THE MANUAL",
+ "outro": 23.41,
+ "poll": {
+  "question": "Who actually reads the manual?",
+  "a": "HIM",
+  "b": "ME",
+  "pct": 3
+ },
+ "revisio": [
+  "part 1: t=2.46s paper scraps cover HIM's eyes and cat's face -> exclude HIM head and window cat boxes in SCRAPS loop; t=3.91s legless close-up capsule floats above bottom edge -> scale and lower seat so torso crops cleanly at bottom edge; t=6.57s,7.00s wooden plank held in frontArm covers HIM's dizzy eyes -> lower frontArm plank to chest height below chin and shift floor box clear of his feet; t=7.96s,9.04s PEGS/NEEDED badge at y=540 covers upper wooden pegs on rug -> lower rug and pegs below y=610 on screen so badge sits cleanly above rug",
+  "part 2: revisió descartada"
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7724037701774724391",
+  "instagram": "https://www.instagram.com/reel/Dhdec0Uht1Q/"
+ }
+}
