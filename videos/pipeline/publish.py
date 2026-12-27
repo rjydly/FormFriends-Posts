@@ -197,6 +197,20 @@ def buffer_accounts():
     return out
 
 
+def buffer_limits(ids):
+    """Quants se n'han publicat en 24 h i quants en deixa Buffer. Al pla gratuït, YouTube només en té 1."""
+    return _buffer("""query L($input: DailyPostingLimitsInput!) { dailyPostingLimits(input: $input) {
+        channelId isAtLimit limit scheduled sent } }""", {"input": {"channelIds": ids}})["dailyPostingLimits"]
+
+
+def _is_full(account):
+    try:
+        return any(x["isAtLimit"] for x in buffer_limits([account["id"]]))
+    except (PublishError, requests.RequestException, KeyError, TypeError) as e:
+        print(f"[límit] no el puc mirar ({e}): ho provo igualment")
+        return False
+
+
 def _buffer_input(net, account, post):
     video = {"url": post["video_url"]}
     if net in ("instagram", "tiktok"):
@@ -213,6 +227,8 @@ def _buffer_input(net, account, post):
 def publish_buffer(net, account, post):
     if net == "snapchat":
         raise PublishError("Buffer no publica a Snapchat")
+    if net == "youtube" and _is_full(account):
+        return {"ok": False, "skipped": "avui no: Buffer gratuït només en deixa 1 cada 24 h"}
     try:
         r = _buffer("""mutation Create($input: CreatePostInput!) { createPost(input: $input) {
             ... on PostActionSuccess { post { id status } }
@@ -290,6 +306,8 @@ def summary(results):
         r = results.get(n)
         if r and r["ok"]:
             lines.append(f"✅ {n}: {r['url'] or ('encara s’està processant' if r.get('pending') else 'publicat')}")
+        elif r and r.get("skipped"):
+            lines.append(f"⏭ {n}: {r['skipped']}")
         elif r:
             lines.append(f"❌ {n}: {r['error']}")
     return "\n".join(lines)
@@ -331,15 +349,12 @@ def check():
         except (PublishError, requests.RequestException, KeyError, TypeError) as e:
             print(f"[canal] {e}")
     if _ascii("BUFFER_ACCESS_TOKEN"):  # els camps que fem servir han d'existir a l'API de Buffer d'avui
-        try:  # temporal: què diu Buffer dels límits diaris
-            q = _buffer('query { __schema { queryType { fields { name args { name type { name kind ofType { name kind } } } type { name kind ofType { name kind ofType { name kind ofType { name } } } } } } } }')
-            for f in q["__schema"]["queryType"]["fields"]:
-                print(f"[límits] {f['name']} {json.dumps(f)}" if "imit" in f["name"] else f"[límits] {f['name']}")
-            for n in ("DailyPostingLimitsInput", "DailyPostingLimitStatus", "DailyPostingLimit", "Channel"):
-                t = _buffer('query { __type(name: "%s") { fields { name type { name ofType { name } } } inputFields { name type { name ofType { name } } } } }' % n)
-                print(f"[límits] {n}: {json.dumps(t)}")
+        try:
+            found_ids = {a["id"]: n for n, a in found.items() if a["via"] == "buffer"}
+            for x in buffer_limits(list(found_ids)):
+                print(f"[límit] {found_ids[x['channelId']]}: {x['sent']} de {x['limit']} en 24 h{' (ple)' if x['isAtLimit'] else ''}")
         except (PublishError, requests.RequestException, KeyError, TypeError) as e:
-            print(f"[límits] {e}")
+            print(f"[límit] {e}")
         need = {"CreatePostInput": ["channelId", "text", "assets", "needsApproval", "mode", "schedulingType", "metadata"],
                 "InstagramPostMetadataInput": ["type", "shouldShareToFeed", "isAiGenerated"],
                 "TikTokPostMetadataInput": ["isAiGenerated"], "FacebookPostMetadataInput": ["type"],

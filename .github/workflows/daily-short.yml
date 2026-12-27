@@ -2,7 +2,9 @@ name: Vídeo diari
 
 on:
   schedule:
-    - cron: "17 10 * * *" # cada dia a les 10:17 UTC (11:17 a l'hivern, 12:17 a l'estiu a Barcelona), lluny de l'hora d'Oops History
+    # Dos vídeos al dia. GitHub els sol engegar entre 4 i 7 hores tard: surten més o menys a les 18-19 h i a les 23 h de Barcelona.
+    - cron: "17 10 * * *" # 10:17 UTC
+    - cron: "17 17 * * *" # 17:17 UTC
   workflow_dispatch:
     inputs:
       mode:

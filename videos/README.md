@@ -1,6 +1,6 @@
 # FormFriends · vídeos d'humor automàtics
 
-Cada dia, GitHub Actions fa sol un vídeo curt (20-32 s) d'humor de parella amb els ninots d'Oops History, per enviar a la parella:
+Dos cops al dia, GitHub Actions fa sol un vídeo curt (20-32 s) d'humor de parella amb els ninots d'Oops History, per enviar a la parella:
 *"You made plans with your girlfriend. She fell back asleep. Damn."* Tot amb serveis gratuïts.
 
 1. **Guió** (Gemini): tria una situació nova i escriu l'acudit. No repeteix cap tema dels últims 30 vídeos, apuntats a `shorts/temes.md`.
@@ -31,7 +31,7 @@ Els workflows són a `.github/workflows` de l'arrel del repo i treballen dins de
 
 ## Publicar
 
-El vídeo de cada dia es publica sol. Per aturar-ho: `PUBLICAR_CADA_DIA: "no"` a `.github/workflows/daily-short.yml`.
+Els dos vídeos de cada dia es publiquen sols: TikTok, Instagram (només a Reels) i YouTube, que amb Buffer gratuït n'accepta 1 cada 24 h. Per aturar-ho: `PUBLICAR_CADA_DIA: "no"` a `.github/workflows/daily-short.yml`.
 Actions → *Comprovar comptes* t'envia què hi ha connectat, sense publicar res. Per publicar un vídeo ja fet: `mode: test`,
 `test_short: <carpeta>`, `publish: yes`.
 
