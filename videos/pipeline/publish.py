@@ -128,7 +128,7 @@ def _zernio_target(net, account, post):
     elif net == "facebook":
         t["platformSpecificData"] = {"contentType": "reel", "title": post["title"][:100], "isAiGenerated": True}
     elif net == "instagram":
-        t["platformSpecificData"] = {"shareToFeed": True, "instagramThumbnail": post["cover_url"], "isAiGenerated": True}
+        t["platformSpecificData"] = {"shareToFeed": False, "instagramThumbnail": post["cover_url"], "isAiGenerated": True}
     elif net == "tiktok":
         t["platformSpecificData"] = {"privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True, "allowDuet": True,
                                      "allowStitch": True, "contentPreviewConfirmed": True, "expressConsentGiven": True,
@@ -201,7 +201,7 @@ def _buffer_input(net, account, post):
     video = {"url": post["video_url"]}
     if net in ("instagram", "tiktok"):
         video["metadata"] = {"thumbnailOffset": post["cover_ms"]}
-    meta = {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True},
+    meta = {"instagram": {"type": "reel", "shouldShareToFeed": False, "isAiGenerated": True},
             "tiktok": {"isAiGenerated": True},
             "facebook": {"type": "reel"},
             "youtube": {"title": post["title"][:100], "categoryId": CATEGORY, "type": "short", "privacy": "public",
@@ -331,6 +331,15 @@ def check():
         except (PublishError, requests.RequestException, KeyError, TypeError) as e:
             print(f"[canal] {e}")
     if _ascii("BUFFER_ACCESS_TOKEN"):  # els camps que fem servir han d'existir a l'API de Buffer d'avui
+        try:  # temporal: què diu Buffer dels límits diaris
+            q = _buffer('query { __schema { queryType { fields { name args { name type { name kind ofType { name kind } } } type { name kind ofType { name kind ofType { name kind ofType { name } } } } } } } }')
+            for f in q["__schema"]["queryType"]["fields"]:
+                print(f"[límits] {f['name']} {json.dumps(f)}" if "imit" in f["name"] else f"[límits] {f['name']}")
+            for n in ("DailyPostingLimitsInput", "DailyPostingLimitStatus", "DailyPostingLimit", "Channel"):
+                t = _buffer('query { __type(name: "%s") { fields { name type { name ofType { name } } } inputFields { name type { name ofType { name } } } } }' % n)
+                print(f"[límits] {n}: {json.dumps(t)}")
+        except (PublishError, requests.RequestException, KeyError, TypeError) as e:
+            print(f"[límits] {e}")
         need = {"CreatePostInput": ["channelId", "text", "assets", "needsApproval", "mode", "schedulingType", "metadata"],
                 "InstagramPostMetadataInput": ["type", "shouldShareToFeed", "isAiGenerated"],
                 "TikTokPostMetadataInput": ["isAiGenerated"], "FacebookPostMetadataInput": ["type"],
