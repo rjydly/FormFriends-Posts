@@ -198,17 +198,11 @@ def buffer_accounts():
 
 
 def buffer_limits(ids):
-    """Quants se n'han publicat en 24 h i quants en deixa Buffer. Al pla gratuït, YouTube només en té 1."""
+    """Quants se n'han publicat en 24 h i quants en deixa Buffer. Al pla gratuït, YouTube només en té 1.
+
+    Només informa: compta per dies, però Buffer rebutja per 24 h seguides, i pot dir 0 i rebutjar-lo igualment."""
     return _buffer("""query L($input: DailyPostingLimitsInput!) { dailyPostingLimits(input: $input) {
         channelId isAtLimit limit scheduled sent } }""", {"input": {"channelIds": ids}})["dailyPostingLimits"]
-
-
-def _is_full(account):
-    try:
-        return any(x["isAtLimit"] for x in buffer_limits([account["id"]]))
-    except (PublishError, requests.RequestException, KeyError, TypeError) as e:
-        print(f"[límit] no el puc mirar ({e}): ho provo igualment")
-        return False
 
 
 def _buffer_input(net, account, post):
@@ -227,8 +221,6 @@ def _buffer_input(net, account, post):
 def publish_buffer(net, account, post):
     if net == "snapchat":
         raise PublishError("Buffer no publica a Snapchat")
-    if net == "youtube" and _is_full(account):
-        return {"ok": False, "skipped": "avui no: Buffer gratuït només en deixa 1 cada 24 h"}
     try:
         r = _buffer("""mutation Create($input: CreatePostInput!) { createPost(input: $input) {
             ... on PostActionSuccess { post { id status } }
@@ -236,6 +228,8 @@ def publish_buffer(net, account, post):
     except requests.RequestException as e:  # no es repeteix: podria publicar-se dos cops
         raise PublishError(f"Buffer no respon ({type(e).__name__}); mira si ha publicat abans de repetir-ho") from e
     if not r.get("post"):
+        if "daily posting limit" in str(r.get("message")):
+            return {"ok": False, "skipped": "aquest no: Buffer ja ha arribat al límit de 24 h d'aquest canal"}
         raise PublishError(f"Buffer: {str(r.get('message'))[:300]}")
     pid, p = r["post"]["id"], r["post"]
     for _ in range(POLL[1]):
