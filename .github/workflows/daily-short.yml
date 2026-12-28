@@ -1,12 +1,17 @@
 name: Vídeo diari
+run-name: ${{ inputs.origen == 'cronjob' && 'Vídeo (cron-job.org)' || github.event_name == 'schedule' && 'Vídeo (horari de GitHub)' || 'Vídeo (a mà)' }}
 
 on:
   schedule:
-    # Dos vídeos al dia. GitHub els sol engegar entre 4 i 7 hores tard: surten més o menys a les 18-19 h i a les 23 h de Barcelona.
+    # Només de recanvi: els dos vídeos del dia els engega cron-job.org (vegeu .github/scripts/torn.sh i videos/README.md).
     - cron: "17 10 * * *" # 10:17 UTC
     - cron: "17 17 * * *" # 17:17 UTC
   workflow_dispatch:
     inputs:
+      origen:
+        description: "(intern) cronjob = l'ha engegat cron-job.org"
+        required: false
+        default: ""
       mode:
         description: "full = short nou amb Gemini · test = torna a renderitzar un short del repo i l'envia"
         type: choice
@@ -54,7 +59,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # cron-job.org engega la feina a l'hora justa; l'horari de GitHub (tard i a vegades mai) només queda de recanvi.
+  torn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.torn.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: torn
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          ORIGEN: ${{ inputs.origen }}
+          WORKFLOW: daily-short.yml
+        run: bash .github/scripts/torn.sh
+
   short:
+    needs: torn
+    if: needs.torn.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     defaults:

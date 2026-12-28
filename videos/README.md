@@ -45,3 +45,16 @@ publicar Gemini no respon, surt el més antic de la reserva.
 ## Alerta
 
 Aquest repo és públic: **no hi pugis mai el `.sfxpack`** (la llicència dels sons no ho permet; el `.gitignore` ja l'exclou).
+
+## Horari (cron-job.org)
+
+L'horari de GitHub surt hores tard i a vegades se salta dies, així que els vídeos i els carrusels els engega [cron-job.org](https://cron-job.org) a l'hora justa.
+L'horari de GitHub queda de recanvi: només fa la feina si fa més de 24 hores que cron-job.org no diu res (`.github/scripts/torn.sh`).
+
+| Tasca | Adreça (POST) | Cos | Hora de Barcelona |
+|---|---|---|---|
+| Vídeos | `https://api.github.com/repos/rjydly/FormFriends-Posts/actions/workflows/daily-short.yml/dispatches` | `{"ref":"main","inputs":{"origen":"cronjob"}}` | `15 17,22 * * *` |
+| Carrusels | `https://api.github.com/repos/rjydly/FormFriends-Posts/actions/workflows/post_workflow.yml/dispatches` | `{"ref":"main","inputs":{"origen":"cronjob"}}` | `0 9,15,21 * * *` |
+
+Capçaleres: `Authorization: Bearer <clau>` i `Accept: application/vnd.github+json`. La clau és un *fine-grained token* només d'aquest repo, amb *Actions: Read and write*.
+Va guardada només a cron-job.org: no s'ha de posar mai en aquest repo, que és públic. Quan caduqui, se n'ha de fer una de nova.
