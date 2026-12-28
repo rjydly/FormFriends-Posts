@@ -1,0 +1,37 @@
+{
+ "title": "You Went to Sleep With a Blanket",
+ "topic": "She stole the entire blanket and rolled into a burrito",
+ "duration": 24.3,
+ "caption": "It is three a.m. and you are sleeping under a hand towel. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#sleeproutine",
+  "#blankethog"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-3.8-flash",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "SHE TOOK THE BLANKET",
+ "outro": 21.63,
+ "poll": {
+  "question": "Who steals the entire blanket?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=9.68s, 10.97s in Scene 6: hand missed the blanket corner tip due to reachTo local coordinate mismatch, character hovered 22px above mattress, and corner snapped away from hand leaving it disconnected -> fixed hand position to clamp directly onto blanket corner tip (tugX, flapY), grounded character firmly on mattress at y=1500, and placed padlock locking the corner flap beside his gripping hand.",
+  "part 2: t=14.25s starburst ray cuts straight across her face -> skipped the left-pointing ray (i === 4); t=15.09s, 15.88s her head is clipped against the right edge of the frame -> shifted the double-wrapped burrito left to x=695 (len=360) with pillow at x=820 so her whole head sits cleanly inside x=1080; t=17.43s the yellow bath towel sits parked over his face before dropping -> started towel invisible until B.bath - 0.04 and slid it in horizontally at belly height (y=1372) so his face stays visible the whole time."
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7724475272065535265",
+  "instagram": "https://www.instagram.com/reel/DhggkYcBQCj/"
+ }
+}
