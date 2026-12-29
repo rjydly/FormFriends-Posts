@@ -1,0 +1,38 @@
+{
+ "title": "You Asked Him for One Chore. He Parked the Trash.",
+ "topic": "Boyfriend parked trash bag by the door",
+ "duration": 27.0,
+ "caption": "It has been by the door since Tuesday. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#boyfriend",
+  "#couplecomedy",
+  "#relatable"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "HE PARKED THE TRASH",
+ "outro": 24.38,
+ "poll": {
+  "question": "Who parks trash by the door?",
+  "a": "ME",
+  "b": "HIM",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=1.24s/2.85s indoor clouds leaking outside kitchen window -> clip clouds inside window pane behind bars and curtains; t=5.84s/6.20s HER floating torso with no legs in s03 -> ground her on the floorboards with who(375, 1915, 1.82, ...)",
+  "part 2: t=12.89s/14.70s subtitle touches phone top bezel -> shrink phone to 1.18 and shift down to y=1265; t=18.72s/19.88s hands cover HIS/YOURS cup labels and sparkles hit cheeks -> translate cups up -48px below sleeve, widen arms to +-146, place sparkles outside cups; t=21.32s/22.84s HIS spilling cup & brown ribbon cut behind head and hand covers YOURS -> drop HIS cup low/left into puddle after drawDivingHim rotated clockwise with lid pouring right, shift YOURS cup up -50px above hand; t=23.65s/24.11s HER hands cover YOURS label -> shift cup up -46px above hands"
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7724533198528498983",
+  "instagram": "https://www.instagram.com/reel/Dhg6Z2NvSKV/"
+ }
+}

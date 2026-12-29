@@ -3,6 +3,7 @@
 Gemini llegeix aquesta llista abans de cada vídeo i no en pot repetir cap. S'actualitza sola: el més nou a dalt i, a partir de 30, en surt el més antic.
 Per vetar un tema a mà, afegeix-hi una línia igual.
 
+- 2026-12-29 · Boyfriend parked trash bag by the door · You Asked Him for One Chore. He Parked the Trash.
 - 2026-12-28 · She stole the entire blanket and rolled into a burrito · You Went to Sleep With a Blanket
 - 2026-12-27 · Boyfriend rips up bookshelf manual and hides it taped in his pocket · You Bought a Bookshelf. He Ripped Up the Manual.
 - 2026-12-26 · She said she was not hungry then ate his fries · You Ordered Fries. She Said She Was Not Hungry.
