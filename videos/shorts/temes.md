@@ -3,6 +3,7 @@
 Gemini llegeix aquesta llista abans de cada vídeo i no en pot repetir cap. S'actualitza sola: el més nou a dalt i, a partir de 30, en surt el més antic.
 Per vetar un tema a mà, afegeix-hi una línia igual.
 
+- 2026-12-29 · Boyfriend watched ahead on their show · You Started a Show Together. He Hit Episode Nine.
 - 2026-12-29 · She overpacked two suitcases for a two-day camping trip · You Packed for Two Days. She Brought Two Suitcases.
 - 2026-12-29 · Boyfriend parked trash bag by the door · You Asked Him for One Chore. He Parked the Trash.
 - 2026-12-28 · She stole the entire blanket and rolled into a burrito · You Went to Sleep With a Blanket

@@ -1,0 +1,38 @@
+{
+ "title": "You Started a Show Together. He Hit Episode Nine.",
+ "topic": "Boyfriend watched ahead on their show",
+ "duration": 26.0,
+ "caption": "He said he blinked and five episodes happened. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#bingewatching",
+  "#couplecomedy",
+  "#tvnight"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-hydrogen",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-3.8-flash"
+ },
+ "portada": "HE WATCHED FIVE AHEAD",
+ "outro": 22.85,
+ "poll": {
+  "question": "Who watches ahead on your show?",
+  "a": "ME",
+  "b": "HIM",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=2.52s NO SOLO covered by wax seal and front hand hidden behind hair -> shifted NO SOLO left/smaller seal and moved front arm clear of hair; t=7.93s legless torso floating in doorway -> extended doorway down and switched to standing who() legs extending off bottom edge; t=10.40s/11.25s BUSTED stamp overlapping MIDNIGHT and hand covering 42:00 -> centered camera at py=960 with TV bezel at y=712 and lowered hand below 42:00",
+  "part 2: t=12.08s/12.79s 5 AHEAD badge overlapping CONTINUE WATCHING bar -> shifted s08 camera pivot py from 1140 to 960 so the UI header sits cleanly below the badge"
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7724874018037206311",
+  "instagram": "https://www.instagram.com/reel/DhjRpkWB6sr/"
+ }
+}
