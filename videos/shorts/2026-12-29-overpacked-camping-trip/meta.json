@@ -1,0 +1,37 @@
+{
+ "title": "You Packed for Two Days. She Brought Two Suitcases.",
+ "topic": "She overpacked two suitcases for a two-day camping trip",
+ "duration": 24.8,
+ "caption": "Two suitcases for forty-eight hours in the woods. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#overpacking",
+  "#campingtrip"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "TWO SUITCASES. TWO DAYS.",
+ "outro": 22.25,
+ "poll": {
+  "question": "Who overpacks for a weekend trip?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=10.07s glaring mistake -> S06 seated HIM hovered legless in the middle of the hallway doormat and the plug cord floated with a gap below his hand; zoom S06 to a true bottom-cropped ECU and pin the plug cord directly inside his fingers",
+  "part 2: t=12.72s flying hair dryer and outfits covered HIM and HER's faces -> arc explosion items cleanly above and between their heads; t=13.38s left outer ceiling border stayed beige instead of purple -> widen left purple wall strip to x=84; t=14.61s/15.14s legless HIM torso floated above bottom edge and right arm hid behind torso -> crop waist-up cleanly past bottom edge and draw symmetric visible arms; t=16.51s/17.80s HIM's straight legs sliced over the log and thought bubble hid behind subtitle -> seat HIM cleanly on the left log and shift thought bubble down to y=1085; t=19.92s popping toothbrushes got chopped off behind the open suitcase lid -> draw toothbrushes in front of open lid and keep pop height cleanly inside cavity; t=21.05s/21.92s lantern overlapped subtitles, detached hand dot floated on pillow, and HER's arm stretched across the tent floor -> lower lantern clear of subtitles, attach HIM's hand on pillow edge, and retract HER's arm smoothly after sliding the pillow"
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7724792134800362785",
+  "instagram": ""
+ }
+}
