@@ -1,0 +1,38 @@
+{
+ "title": "You Went for Milk. You Spent $214.",
+ "topic": "She turned a milk run into a candle haul",
+ "duration": 27.9,
+ "caption": "Just mustard and a giant plant. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#couplecomedy",
+  "#groceryrun",
+  "#relatablecouples"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "NO MILK. $214.",
+ "outro": 25.08,
+ "poll": {
+  "question": "Who forgets the one item?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=0.90s-9.53s hand circle covers middle letters of \"MILK\" sticky note -> offset sticky note upward so fingers pinch bottom edge; t=2.80s,4.37s,8.74s hanging signs (CARTS, DAIRY • MILK, HOME DECOR) collide with subtitles -> lower signs below subtitle safe zone (and adjust dairy cooler/shelf heights); t=6.60s-7.86s \"6:20 PM\" badge overlaps phone top bezel and \"Her ♥\" header -> shift phone slightly lower and smaller so badge clears cleanly above bezel; t=12.03s giant monstera pot drawn over front wire mesh of cart and yellow impact lines cross both faces -> draw pot inside shoppingCart inside() behind front bars and move impact lines cleanly above leaves.",
+  "part 2: revisió descartada"
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7725159091739299105",
+  "instagram": ""
+ }
+}
