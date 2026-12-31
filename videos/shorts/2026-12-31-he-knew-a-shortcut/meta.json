@@ -1,0 +1,37 @@
+{
+ "title": "You Drove to the Airport. He Knew a Shortcut.",
+ "topic": "He ignored the GPS for a shortcut",
+ "duration": 24.6,
+ "caption": "Four cows later, he still swears it was faster. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#roadtrip",
+  "#couplecomedy"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-lite-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "HE KNEW A SHORTCUT",
+ "outro": 21.78,
+ "poll": {
+  "question": "Who refuses to use the GPS?",
+  "a": "ME",
+  "b": "HIM",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=3.72s,4.87s,10.06s,10.70s stray diagonal black line across top-left of windshield (lineWidth=0 ignored by Canvas) -> remove stray line in drawInteriorFrame; t=5.55s,6.10s floating rounded torso above empty bokeh and tall boxy headrest looking like a hat -> extend car seat backrest past bottom edge and lower/round headrest; t=8.58s,9.36s Cow #2 \"moo.\" speech bubble drawn outside cam() covering her face and body -> move bubble() inside cam() above her head; t=10.06s,10.70s floating disembodied cow head over pasture and HIM's hand missing the volume knob (reachTo assumes feet groundY instead of seat hips) -> draw full grounded cow body with drawCow and aim HIM's hand onto the knob using armTo local coordinates.",
+  "part 2: t=14.97s \"ALL PLANNED\" stamp covers \"d = v×t\" and \"2+2=COW\" math doodles -> move math doodles, lightbulb and sparkles cleanly below the stamp; t=15.60s,16.14s HER's hand covers \"PM\" on the phone screen -> shift phone upward above the hand and slightly right so \"5:00 PM\" is fully readable; t=17.48s,18.73s farm stand chalkboard menu is hidden behind FARMER's head/hat and sparkle sits on HER's skull -> move chalkboard to the clear front counter panel between the crates and nudge HER's sparkle beside her head; t=20.16s,21.39s HER's long hair disappears because onHead overwrote HER.onHead, and the airplane flies right through the \"the cows.\" caption -> call HER.onHead() inside onHead, widen himX/herX slightly for hair clearance, and raise the airplane path above the subtitles."
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7725605265609100583",
+  "instagram": "https://www.instagram.com/reel/DhoWXGlMuiu/"
+ }
+}

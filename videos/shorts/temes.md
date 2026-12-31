@@ -3,6 +3,7 @@
 Gemini llegeix aquesta llista abans de cada vídeo i no en pot repetir cap. S'actualitza sola: el més nou a dalt i, a partir de 30, en surt el més antic.
 Per vetar un tema a mà, afegeix-hi una línia igual.
 
+- 2026-12-31 · He ignored the GPS for a shortcut · You Drove to the Airport. He Knew a Shortcut.
 - 2026-12-31 · She stops to pet every dog before dinner · You Walked to Dinner. She Stopped for Every Dog.
 - 2026-12-30 · She turned a milk run into a candle haul · You Went for Milk. You Spent $214.
 - 2026-12-29 · Boyfriend watched ahead on their show · You Started a Show Together. He Hit Episode Nine.
