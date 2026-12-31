@@ -1,0 +1,38 @@
+{
+ "title": "You Walked to Dinner. She Stopped for Every Dog.",
+ "topic": "She stops to pet every dog before dinner",
+ "duration": 26.1,
+ "caption": "We still have not eaten. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#doglovers",
+  "#couplecomedy",
+  "#datenight"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-hydrogen",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-helium",
+  "so": "gemini-4-helium"
+ },
+ "portada": "SHE STOPPED FOR EVERY DOG",
+ "outro": 23.56,
+ "poll": {
+  "question": "Who stops for every single dog?",
+  "a": "ME",
+  "b": "HER",
+  "pct": 4
+ },
+ "revisio": [
+  "part 1: t=6.61s HIM clipped on left edge, thick dust cloud hides HER kneeling legs, stray hand dot covers golden retriever face, tiny watch hidden by fist -> pull zoom to 1.12, shift HIM right to x=205, shrink knee dust puffs, remove dot over dog eye, enlarge watch to 1.05; t=7.38s/7.96s floating legless torso in cover shot s05 -> seat HIM at (540,2000) scale 2.55 so torso exits cleanly past bottom edge; t=8.62s/9.25s subtitle overlaps BODEGA 24H sign -> move sign down onto window glass at y=988..1076; t=9.25s snrt dust puff covers pug face -> move left & shrink puff; t=10.11s/10.98s watch hidden by fist -> enlarge watch to 1.05",
+  "part 2: t=12.30s/13.64s speech bubbles MEATBALL! and Hi, I'm... cover HER's and OWNER_4's faces -> lift dog-name bubbles to (465,770) and Hi, I'm... to (845,735) above both heads; t=14.40s/15.01s HIM's pill torso bottom floats disconnected inside bottom frame -> seat HIM at (540,2120) scale 2.60 with cam py=1220 and shift fur down; t=15.64s/16.23s subtitle collides with LA TABLE awning text and 20 MIN LATE stamp covers 7:20 clock -> shift s10 cam py to 1070 and extend brick facade above subtitle line; t=21.00s/23.04s HER missing facing:-1 in drawKneeling so her arms hug backwards away from beagle -> add facing:-1 to HER"
+ ],
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7725533606042406177",
+  "instagram": ""
+ }
+}

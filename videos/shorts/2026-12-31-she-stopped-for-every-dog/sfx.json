@@ -1,0 +1,193 @@
+{
+ "duration": 26.1,
+ "voice_gain": 1.0,
+ "sfx_gain": 0.9,
+ "events": [
+  {
+   "kind": "whoosh_heavy",
+   "start": 0.0,
+   "duration": 0.6,
+   "gain": 0.48
+  },
+  {
+   "kind": "boom",
+   "start": 0.42,
+   "duration": 0.75,
+   "gain": 0.65
+  },
+  {
+   "kind": "transition",
+   "start": 1.24,
+   "duration": 0.38,
+   "gain": 0.36
+  },
+  {
+   "kind": "chime",
+   "start": 2.0,
+   "duration": 0.65,
+   "gain": 0.44
+  },
+  {
+   "kind": "door",
+   "start": 2.58,
+   "duration": 0.45,
+   "gain": 0.46
+  },
+  {
+   "kind": "pop",
+   "start": 3.16,
+   "duration": 0.25,
+   "gain": 0.4
+  },
+  {
+   "kind": "magic",
+   "start": 4.25,
+   "duration": 0.66,
+   "gain": 0.36
+  },
+  {
+   "kind": "impact",
+   "start": 6.24,
+   "duration": 0.48,
+   "gain": 0.58
+  },
+  {
+   "kind": "transition",
+   "start": 7.9,
+   "duration": 0.42,
+   "gain": 0.36
+  },
+  {
+   "kind": "dog",
+   "start": 8.95,
+   "duration": 0.5,
+   "gain": 0.5
+  },
+  {
+   "kind": "tick",
+   "start": 9.59,
+   "duration": 0.12,
+   "gain": 0.34
+  },
+  {
+   "kind": "tick",
+   "start": 10.03,
+   "duration": 0.12,
+   "gain": 0.38
+  },
+  {
+   "kind": "pop",
+   "start": 10.55,
+   "duration": 0.28,
+   "gain": 0.42
+  },
+  {
+   "kind": "whoosh",
+   "start": 10.98,
+   "duration": 0.36,
+   "gain": 0.35
+  },
+  {
+   "kind": "dog",
+   "start": 12.31,
+   "duration": 0.45,
+   "gain": 0.46
+  },
+  {
+   "kind": "error",
+   "start": 13.33,
+   "duration": 0.3,
+   "gain": 0.48
+  },
+  {
+   "kind": "tick",
+   "start": 15.22,
+   "duration": 0.12,
+   "gain": 0.34
+  },
+  {
+   "kind": "impact",
+   "start": 15.69,
+   "duration": 0.55,
+   "gain": 0.58
+  },
+  {
+   "kind": "whoosh",
+   "start": 16.22,
+   "duration": 0.42,
+   "gain": 0.36
+  },
+  {
+   "kind": "typing",
+   "start": 16.75,
+   "duration": 0.48,
+   "gain": 0.45
+  },
+  {
+   "kind": "pop",
+   "start": 17.49,
+   "duration": 0.25,
+   "gain": 0.4
+  },
+  {
+   "kind": "drop",
+   "start": 18.51,
+   "duration": 0.72,
+   "gain": 0.68
+  },
+  {
+   "kind": "transition",
+   "start": 19.04,
+   "duration": 0.44,
+   "gain": 0.36
+  },
+  {
+   "kind": "dog",
+   "start": 20.34,
+   "duration": 0.48,
+   "gain": 0.46
+  },
+  {
+   "kind": "pop",
+   "start": 21.49,
+   "duration": 0.22,
+   "gain": 0.32
+  },
+  {
+   "kind": "chime",
+   "start": 22.53,
+   "duration": 0.68,
+   "gain": 0.38
+  },
+  {
+   "kind": "whoosh",
+   "start": 23.36,
+   "duration": 0.4,
+   "gain": 0.38
+  },
+  {
+   "kind": "tick",
+   "start": 23.8,
+   "duration": 0.12,
+   "gain": 0.3
+  },
+  {
+   "kind": "tick",
+   "start": 24.22,
+   "duration": 0.12,
+   "gain": 0.32
+  },
+  {
+   "kind": "tick",
+   "start": 24.64,
+   "duration": 0.12,
+   "gain": 0.34
+  },
+  {
+   "kind": "chime",
+   "start": 25.06,
+   "duration": 0.9,
+   "gain": 0.42
+  }
+ ]
+}
