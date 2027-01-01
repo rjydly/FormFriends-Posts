@@ -29,5 +29,9 @@
  "revisio": [
   "part 1: t=3.24s,3.83s who() draws longHair on top of raised holdBack so HER ponytail sliced off the left finger of peaceHand turning it into one stick -> moved HER backArm out to x=168 with peaceHand(1.20); t=2.48s ponytail clipped left edge of oneFingerHand -> moved HER backArm to x=136 with oneFingerHand(1.12); t=7.41s,7.90s ponytail overlapped left edge of held phone -> nudged HER backArm to x=154"
  ],
- "reserva": true
+ "reserva": true,
+ "publicat": {
+  "tiktok": "https://tiktok.com/@formfriendsapp/video/7725908322431290663",
+  "instagram": "https://www.instagram.com/reel/DhqdDVLR0EI/"
+ }
 }

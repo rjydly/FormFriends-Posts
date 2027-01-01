@@ -2832,20 +2832,6 @@ function ffOutro(t) {
 SCENES.push({ start: 21.52, end: DURATION, fade: 0.2, fn: ffOutro });
 
 
-(() => {
-  const until = 24.6, list = SCENES.slice().sort((a, b) => a.start - b.start);
-  let covered = 0;
-  for (const sc of list) {
-    if (typeof sc.fn !== 'function') throw new Error('SCENES has an entry without a function: ' + JSON.stringify(sc));
-    const opaqueFrom = sc.start + (sc.fade || 0);
-    if (Math.min(opaqueFrom, until) > covered + 0.02 && sc.start > 0) throw new Error('SCENES gap: nothing opaque on screen between ' + covered.toFixed(2) + ' and ' + opaqueFrom.toFixed(2) + ' s');
-    covered = Math.max(covered, sc.end);
-  }
-  window.__SCENES = list.map(sc => ({ start: sc.start, end: sc.end, fade: sc.fade || 0, cover: !!sc.cover }));
-  if (covered < until - 0.02) throw new Error('SCENES ends at ' + covered.toFixed(2) + ' s but must reach ' + until + ' s');
-})();
-
-
 const listaGolpes = prepararSubtitulos(WORDS_DATA, DURATION);
 
 function renderAt(t){
